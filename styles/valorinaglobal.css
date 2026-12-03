@@ -1106,3 +1106,6 @@ body.is-checkout .toasts{bottom:calc(92px + env(safe-area-inset-bottom))}
 .pbrd a{transition:transform .15s,background .15s}.pbrd a:hover{transform:translateX(6px)}
 @media (max-width:480px){.k-art{max-width:340px;margin-inline:auto}.k-ask p{max-width:92%}.pbrd span{font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1}}
+
+.opt[hidden]{display:none!important}
+.cov img,.co-h__ico{object-fit:cover}
