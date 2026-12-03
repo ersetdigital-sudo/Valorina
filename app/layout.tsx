@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Figtree, Bricolage_Grotesque } from "next/font/google";
+import { Be_Vietnam_Pro, Poppins } from "next/font/google";
 import "./globals.css";
 
-const poppins = Bricolage_Grotesque({
+const poppins = Poppins({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-poppins",
   display: "swap",
 });
 
-const beVietnam = Figtree({
+const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-be-vietnam-pro",

@@ -2,8 +2,8 @@
 
 /* Valorina Global — Hijau Botol #1D6B57, Kunyit #E5A72E, Putih Tulang #F6F6F1. Garis hitam tebal, blok warna datar. */
 :root{
-  --display:'Bricolage Grotesque','Figtree',system-ui,sans-serif;
-  --font:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --display:'Poppins','Be Vietnam Pro',system-ui,sans-serif;
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --accent:#1D6B57; --on-accent:#fff; --accent-2:#FBEBC2; --violet:#122B24; --yellow:#FBEBC2; --sun:#FBEBC2; --pink:#1D6B57;
   --bg:#F6F6F1; --surface:#FFFFFF; --surface-2:#EDF0E9; --ink:#122B24; --ink-2:#2F4A42; --muted:#55685F;
@@ -1028,13 +1028,7 @@ body.is-checkout .toasts{bottom:calc(92px + env(safe-area-inset-bottom))}
 @media (min-width:900px){.k-whywrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;padding:48px}.k-facts{grid-column:1/-1}}
 
 /* ===== Valorina: loket, judul tengah, sudut tegas ===== */
-:root{--r-sm:8px;--r:10px;--r-lg:12px;--r-xl:14px}
-.btn,.top__find,.top__links a,.logo__word span{border-radius:8px!important}
-.k-row,.kc,.bst,.faq details,.opt__body,.field input,.field select,.k-pill,.k-cta2,.k-steps,.k-whywrap,.k-row__ico,.k-row em,.kst li,.paypanel,.card,.banner{border-radius:10px!important}
 .k-band{background:#E5A72E;color:#122B24;border-bottom:var(--bd)}.k-band__track b{color:#122B24}.k-band__track li::after{color:#122B24}
-.k-hero__in{display:flex;flex-direction:column;text-align:center;min-height:0;padding-top:44px;gap:28px}
-.k-hero h1{max-width:18ch;margin-inline:auto;font-size:clamp(36px,6vw,68px)}.k-hl{color:var(--pink)}
-.k-sub{margin-inline:auto}.k-cta{justify-content:center}.k-hero__vis{width:100%;margin:0;align-self:stretch}.k-art{max-width:880px;margin:0 auto}
 .k-sh{text-align:center}.k-sh p{margin-inline:auto}
 .k-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:760px){.k-rows{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -1089,9 +1083,26 @@ body.is-checkout .toasts{bottom:calc(92px + env(safe-area-inset-bottom))}
 
 @media (max-width:1023px){.top__links a{white-space:normal!important;min-width:0}.top__links a::after{display:none}}
 
-.k-hero h1{max-width:16ch;font-size:clamp(40px,7vw,84px);line-height:1.02}
-.k-hl{display:block;background:linear-gradient(transparent 68%,#E5A72E 68%,#E5A72E 94%,transparent 94%);width:fit-content;margin-inline:auto}
 @media (min-width:1024px){
   .top__in{display:grid!important;grid-template-columns:1fr auto 1fr}
   .top__links{margin:0!important;justify-content:center}.top__r{justify-self:end}.top__in>.logo{justify-self:start}
 }
+
+
+@media (min-width:1000px){.k-hero__in{min-height:0!important;padding-top:24px!important;align-items:center!important}.k-hero__vis{align-self:center!important}.k-art{height:auto;max-height:calc(100vh - 200px);margin-inline:auto}}
+
+/* animasi */
+.rv{opacity:0}
+.rv-in{animation:rvup .55s cubic-bezier(.2,.8,.2,1) both}
+.k-ask__q.rv-in{animation-name:rvright}.k-ask__a.rv-in{animation-name:rvleft}.k-stamps li.rv-in{animation-name:rvpop}
+@keyframes rvup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes rvright{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes rvleft{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+@keyframes rvpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.k-hero__vis{animation:rvpop .7s cubic-bezier(.2,1.3,.4,1) .15s both}
+.k-art{animation:float 6s ease-in-out 1s infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.pbrd a{transition:transform .15s,background .15s}.pbrd a:hover{transform:translateX(6px)}
+@media (max-width:480px){.k-art{max-width:340px;margin-inline:auto}.k-ask p{max-width:92%}.pbrd span{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1}}

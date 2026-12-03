@@ -632,20 +632,22 @@ function glyphTile(svc) {
   return `<span class="gl"><svg viewBox="-24 -24 48 48" aria-hidden="true">${GLYPHS[GLYPH_OF[svc.id] || 'coin']}</svg></span>`;
 }
 
-/* Hero: loket konter lebar dengan tenda dan papan layanan. Datar, garis tebal. */
+/* Hero: loket konter (kolom kanan), stiker melayang. Datar, garis tebal. */
 function heroCards() {
   const K = '#122B24', G = '#1D6B57', A = '#E5A72E', Y = '#FBEBC2';
-  const tile = (x, fill, ink, small, name) => `<rect x="${x}" y="190" width="150" height="104" rx="12" fill="${fill}" stroke="${K}" stroke-width="5"/><text x="${x + 75}" y="232" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="15" fill="${ink}">${small}</text><text x="${x + 75}" y="266" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="24" fill="${ink}">${name}</text>`;
-  const awn = Array.from({ length: 9 }, (_, i) => `<path d="M${60 + i * 80} 118a40 34 0 0 0 80 0Z" fill="${i % 2 ? Y : A}" stroke="${K}" stroke-width="5"/>`).join('');
-  const coin = (x, y, d) => `<g transform="translate(${x} ${y})"><g class="kbob" style="animation-delay:${d}s"><circle r="34" fill="${A}" stroke="${K}" stroke-width="5"/><path d="M4 -20L-13 3H-2L-5 20L13 -4H2Z" fill="${K}"/></g></g>`;
-  return `<svg class="art k-art" viewBox="0 0 840 420" role="img" aria-label="Ilustrasi loket konter dengan papan pulsa, token PLN, e-wallet, dan diamond game">
-    <rect x="90" y="110" width="660" height="280" rx="14" fill="#fff" stroke="${K}" stroke-width="6"/>
-    <path d="M60 118L110 30H730L780 118Z" fill="${G}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-    <text x="420" y="90" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="34" fill="${Y}">LOKET VALORINA</text>
-    ${awn}${tile(114, Y, K, 'Nomor HP', 'Pulsa')}${tile(268, G, '#fff', 'Listrik', 'Token PLN')}${tile(422, '#fff', K, 'Saldo', 'E-Wallet')}${tile(576, K, Y, 'Game', 'Diamond')}
-    <rect x="70" y="316" width="700" height="34" rx="8" fill="${K}"/><rect x="340" y="362" width="160" height="12" rx="6" fill="${A}"/>
-    <rect x="40" y="390" width="760" height="10" rx="5" fill="${K}" opacity=".15"/>
-    ${coin(46, 220, 0)}${coin(796, 262, -2)}
+  const tile = (x, y, fill, ink, small, name) => `<rect x="${x}" y="${y}" width="170" height="100" rx="20" fill="${fill}" stroke="${K}" stroke-width="5"/><text x="${x + 20}" y="${y + 40}" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="${ink}">${small}</text><text x="${x + 20}" y="${y + 74}" font-family="Poppins,sans-serif" font-weight="800" font-size="25" fill="${ink}">${name}</text>`;
+  const awn = Array.from({ length: 6 }, (_, i) => `<path d="M${64 + i * 72} 150a36 32 0 0 0 72 0Z" fill="${i % 2 ? Y : A}" stroke="${K}" stroke-width="5"/>`).join('');
+  const sticker = (x, y, fill, d, glyph) => `<g transform="translate(${x} ${y})"><g class="kbob" style="animation-delay:${d}s"><circle r="40" fill="${fill}" stroke="${K}" stroke-width="5"/>${glyph}</g></g>`;
+  return `<svg class="art k-art" viewBox="0 0 560 600" role="img" aria-label="Ilustrasi loket konter dengan papan pulsa, token PLN, e-wallet, dan diamond game">
+    <ellipse cx="280" cy="570" rx="210" ry="14" fill="${K}" opacity=".12"/>
+    <rect x="84" y="140" width="392" height="420" rx="30" fill="#fff" stroke="${K}" stroke-width="6"/>
+    <path d="M64 150L108 50H452L496 150Z" fill="${G}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+    <text x="280" y="114" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="28" fill="${Y}">LOKET VALORINA</text>
+    ${awn}${tile(102, 212, K, Y, 'Game', 'Diamond')}${tile(288, 212, G, '#fff', 'Listrik', 'Token PLN')}${tile(102, 330, Y, K, 'Saldo', 'E-Wallet')}${tile(288, 330, '#fff', K, 'Nomor HP', 'Pulsa')}
+    <rect x="64" y="456" width="432" height="38" rx="14" fill="${K}"/><rect x="214" y="522" width="132" height="12" rx="6" fill="${A}"/>
+    ${sticker(56, 300, A, 0, `<path d="M4 -22L-14 3H-2L-6 22L14 -5H2Z" fill="${K}"/>`)}
+    ${sticker(508, 456, A, -2, `<path d="M-19 -6L-10 -17H10L19 -6L0 19Z" fill="${Y}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`)}
+    <g transform="translate(512 70)"><g class="kspin"><circle r="36" fill="${K}"/><path d="M0 -22Q3 -3 22 0Q3 3 0 22Q-3 3 -22 0Q-3 -3 0 -22Z" fill="${Y}"/></g></g>
   </svg>`;
 }
 
@@ -693,10 +695,22 @@ function PageHome(view) {
     <div class="faq">${faq}</div></div></section>
 
   <section class="wrap k-sec"><div class="k-cta2"><div><h2>Mau isi sekarang?</h2><p>Loketnya ada di genggaman, tinggal pilih.</p></div><a class="btn btn--accent btn--lg" href="/isi-ulang">Lihat Layanan ${ui('arrow', 18)}</a></div></section>`;
-  return () => {};
+  return revealOnScroll(view);
 }
 
-
+/* Elemen muncul saat masuk layar. Kelas dipasang lewat JS, jadi tanpa JS semuanya tetap terlihat. */
+function revealOnScroll(view) {
+  if (REDUCED() || !('IntersectionObserver' in window)) return () => {};
+  const els = $$('.k-sh, .pbrd li, .k-row, .k-askhead, .k-ask p, .k-stamps li, .k-step, .faq details, .k-cta2', view);
+  const io = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => {
+    const el = e.target; io.unobserve(el);
+    el.style.animationDelay = Math.min(i, 6) * 70 + 'ms'; el.classList.add('rv-in');
+    // drop the classes afterwards so hover transforms keep working
+    el.addEventListener('animationend', () => { el.classList.remove('rv', 'rv-in'); el.style.animationDelay = ''; }, { once: true });
+  }), { threshold: 0.15 });
+  els.forEach(el => { el.classList.add('rv'); io.observe(el); });
+  return () => io.disconnect();
+}
 
 /* script 10 */
 
