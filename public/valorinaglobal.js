@@ -636,25 +636,6 @@ function glyphTile(svc) {
   return `<span class="gl"><svg viewBox="-24 -24 48 48" aria-hidden="true">${GLYPHS[GLYPH_OF[svc.id] || 'coin']}</svg></span>`;
 }
 
-/* Hero: loket konter (kolom kanan), stiker melayang. Datar, garis tebal. */
-function heroCards() {
-  const K = '#122B24', G = '#1D6B57', A = '#E5A72E', Y = '#FBEBC2';
-  const tile = (x, y, fill, ink, small, name) => `<rect x="${x}" y="${y}" width="170" height="100" rx="20" fill="${fill}" stroke="${K}" stroke-width="5"/><text x="${x + 20}" y="${y + 40}" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="${ink}">${small}</text><text x="${x + 20}" y="${y + 74}" font-family="Poppins,sans-serif" font-weight="800" font-size="25" fill="${ink}">${name}</text>`;
-  const awn = Array.from({ length: 6 }, (_, i) => `<path d="M${64 + i * 72} 150a36 32 0 0 0 72 0Z" fill="${i % 2 ? Y : A}" stroke="${K}" stroke-width="5"/>`).join('');
-  const sticker = (x, y, fill, d, glyph) => `<g transform="translate(${x} ${y})"><g class="kbob" style="animation-delay:${d}s"><circle r="40" fill="${fill}" stroke="${K}" stroke-width="5"/>${glyph}</g></g>`;
-  return `<svg class="art k-art" viewBox="0 0 560 600" role="img" aria-label="Ilustrasi loket konter dengan papan pulsa, token PLN, e-wallet, dan diamond game">
-    <ellipse cx="280" cy="570" rx="210" ry="14" fill="${K}" opacity=".12"/>
-    <rect x="84" y="140" width="392" height="420" rx="30" fill="#fff" stroke="${K}" stroke-width="6"/>
-    <path d="M64 150L108 50H452L496 150Z" fill="${G}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-    <text x="280" y="114" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="28" fill="${Y}">LOKET VALORINA</text>
-    ${awn}${tile(102, 212, K, Y, 'Game', 'Diamond')}${tile(288, 212, G, '#fff', 'Listrik', 'Token PLN')}${tile(102, 330, Y, K, 'Saldo', 'E-Wallet')}${tile(288, 330, '#fff', K, 'Nomor HP', 'Pulsa')}
-    <rect x="64" y="456" width="432" height="38" rx="14" fill="${K}"/><rect x="214" y="522" width="132" height="12" rx="6" fill="${A}"/>
-    ${sticker(56, 300, A, 0, `<path d="M4 -22L-14 3H-2L-6 22L14 -5H2Z" fill="${K}"/>`)}
-    ${sticker(508, 456, A, -2, `<path d="M-19 -6L-10 -17H10L19 -6L0 19Z" fill="${Y}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`)}
-    <g transform="translate(512 70)"><g class="kspin"><circle r="36" fill="${K}"/><path d="M0 -22Q3 -3 22 0Q3 3 0 22Q-3 3 -22 0Q-3 -3 0 -22Z" fill="${Y}"/></g></g>
-  </svg>`;
-}
-
 function secHead(title, sub, id) { return `<header class="k-sh"><h2${id ? ` id="${id}"` : ''}>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</header>`; }
 
 function PageHome(view) {
@@ -673,14 +654,17 @@ function PageHome(view) {
   view.innerHTML = `
   <div class="k-band" aria-label="Harga mulai dari"><ul class="k-band__track">${tick}</ul><ul class="k-band__track" aria-hidden="true">${tick}</ul></div>
 
-  <section class="k-hero" aria-labelledby="h1"><div class="wrap k-hero__in">
-    <div class="k-hero__txt">
-      <p class="k-pill">Konter online</p>
-      <h1 id="h1">Pulsa habis? <span class="k-hl">Nggak usah ke konter.</span></h1>
-      <p class="k-sub">Pulsa, kuota, token listrik, saldo, dan item game di satu loket. Tidak perlu antre atau bikin akun.</p>
-      <div class="k-cta"><a class="btn btn--accent btn--lg" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="btn btn--ghost btn--lg" href="/isi-ulang">Pulsa &amp; Tagihan</a></div>
+  <section class="vlh" aria-labelledby="h1"><div class="vlh__box">
+    <div class="vlh__txt">
+      <p class="vlh__pill">Konter Online Valorina</p>
+      <h1 id="h1">Top Up &amp; Bayar Tagihan Serba Cepat, <span>Anti Ribet.</span></h1>
+      <p class="vlh__sub">Isi pulsa, paket data, token listrik, e-wallet, dan berbagai top up game favoritmu dalam satu tempat.</p>
+      <ul class="vlh__feat"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><span><b>Proses Instan</b>Hitungan detik</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></i><span><b>Aman &amp; Terpercaya</b>Transaksi terjamin</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 7z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg></i><span><b>Harga Bersahabat</b>Hemat setiap hari</span></li></ul>
+      <div class="vlh__cta"><a class="vlh__btn vlh__btn--main" href="/topup">Mulai Transaksi Sekarang ${ui('arrow', 18)}</a><a class="vlh__btn" href="/isi-ulang">Lihat Semua Layanan</a></div>
     </div>
-    <div class="k-hero__vis">${heroCards()}</div>
+    <img class="vlh__full" src="/hero/full.webp" alt="Top up dan bayar tagihan serba cepat, anti ribet. Isi pulsa, paket data, token listrik, e-wallet, dan top up game dalam satu tempat." width="1855" height="664">
+    <a class="vlh__hot vlh__hot--1" href="/topup" aria-label="Mulai Transaksi Sekarang"></a><a class="vlh__hot vlh__hot--2" href="/isi-ulang" aria-label="Lihat Semua Layanan"></a>
+    <img class="vlh__art" src="/hero/art.webp" alt="Ponsel menampilkan menu Valorina Global: pulsa, token PLN, paket data, e-wallet, top up game, dan layanan lainnya" width="865" height="664">
   </div></section>
 
   <section class="wrap k-sec" aria-labelledby="h-best">${secHead('Papan harga loket', 'Sudah ada yang cocok? Tekan barisnya, tinggal isi tujuan.', 'h-best')}<div class="pbrd">${[['ppob', 'Kebutuhan harian'], ['game', 'Meja gamer']].map(g => `<div><h3>${g[1]}</h3><ul>${Catalog.featured.filter(f => f[0] === g[0]).map(f => { const svc = Catalog.service(f[0], f[1]), p = Catalog.product(svc, f[2]); return svc && p ? `<li><a href="${Catalog.href(svc, p.id)}"><span>${esc(p.name)}<small>${esc(svc.short || svc.name)}</small></span><i aria-hidden="true"></i><b>${rp(p.price)}</b></a></li>` : ''; }).join('')}</ul></div>`).join('')}</div></section>
